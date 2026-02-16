@@ -1,0 +1,75 @@
+/* ==========================================
+   LAYOUT & GRIDS
+   ========================================== */
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.games-page {
+    display: block;
+}
+
+.recommendations-page {
+    display: none;
+}
+
+.recommendations-page.active {
+    display: block;
+}
+
+.game-details-page {
+    display: none;
+}
+
+.game-details-page.active {
+    display: block;
+}
+
+.recommendations-page-title {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.game-details-header {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.game-details-content {
+    background: white;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.game-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .game-details-header {
+        flex-direction: column;
+    }
+
+    .game-details-thumbnail {
+        width: 100%;
+    }
+
+    .game-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-details-content {
+        padding: 20px;
+    }
+}

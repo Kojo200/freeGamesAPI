@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free To Play Games</title>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🎮 Free To Play Games</h1>
+        <p>Discover amazing free-to-play games</p>
+      </header>
+
+      <div class="controls">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search games by title..."
+        />
+        <button id="searchBtn">Search</button>
+        <button id="resetBtn">Reset</button>
+        <button id="recommendationsBtn">🎮 Recommendations</button>
+      </div>
+
+      <div class="filters">
+        <select id="sortFilter">
+          <option value="relevance">Sort by Relevance</option>
+          <option value="alphabetical">Sort A-Z</option>
+          <option value="release-date">Sort by Release Date</option>
+        </select>
+        <select id="platformFilter">
+          <option value="">All Platforms</option>
+          <option value="pc (windows)">PC (Windows)</option>
+          <option value="web browser">Web Browser</option>
+          <option value="android">Android</option>
+        </select>
+        <select id="genreFilter">
+          <option value="">All Genres</option>
+        </select>
+      </div>
+
+      <div id="error"></div>
+      <div id="loading"></div>
+
+      <!-- Games Page -->
+      <div id="gamesPage" class="games-page">
+        <div id="gamesContainer" class="games-grid"></div>
+      </div>
+
+      <!-- Recommendations Page -->
+      <div id="recommendationsPage" class="recommendations-page">
+        <button id="backBtn" class="back-button">← Back to Games</button>
+        <div class="recommendations-page-title">
+          🎮 Your Game Recommendations
+        </div>
+        <div id="recommendationsContainer" class="games-grid"></div>
+      </div>
+
+      <!-- Game Details Page -->
+      <div id="gameDetailsPage" class="game-details-page">
+        <button id="gameDetailsBackBtn" class="back-button">← Back</button>
+        <div id="gameDetailsContent" class="game-details-content">
+          <!-- Game details will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="main.mjs"></script>
+  </body>
+</html>

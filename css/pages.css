@@ -1,0 +1,93 @@
+/* ==========================================
+   PAGE-SPECIFIC STYLES
+   ========================================== */
+
+/* Game Details Page */
+.game-details-thumbnail {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.game-details-title-section {
+    flex: 1;
+}
+
+.game-details-title {
+    font-size: 2.2em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+}
+
+.game-details-subtitle {
+    color: var(--text-light);
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.game-details-tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.game-details-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    color: white;
+}
+
+.game-details-tag.genre {
+    background-color: var(--primary-color);
+}
+
+.game-details-tag.platform {
+    background-color: var(--secondary-color);
+}
+
+.game-details-tag.status {
+    background-color: var(--success-color);
+}
+
+.game-details-section {
+    margin-bottom: 30px;
+}
+
+.game-details-section-title {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: var(--text-dark);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.game-details-section-content {
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.game-details-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color var(--transition);
+}
+
+.game-details-link:hover {
+    color: var(--secondary-color);
+}
+
+/* No Results Message */
+.no-results {
+    text-align: center;
+    color: white;
+    font-size: 1.2em;
+    padding: 40px;
+}
