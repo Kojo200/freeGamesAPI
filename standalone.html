@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free To Play Games</title>
+    <style>
+      /* ========== VARIABLES & GLOBALS ========== */
+      :root {
+        --primary-color: #667eea;
+        --secondary-color: #764ba2;
+        --danger-color: #ff6b6b;
+        --success-color: #28a745;
+        --text-dark: #333;
+        --text-light: #666;
+        --text-muted: #999;
+        --bg-light: #f9f9f9;
+        --border-radius: 5px;
+        --transition: 0.3s;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          var(--secondary-color) 100%
+        );
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* ========== HEADER ========== */
+      header {
+        text-align: center;
+        color: white;
+        margin-bottom: 40px;
+      }
+
+      h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+      }
+
+      header p {
+        font-size: 1.1em;
+      }
+
+      /* ========== LAYOUT ========== */
+      .games-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .games-page {
+        display: block;
+      }
+
+      .recommendations-page {
+        display: none;
+      }
+
+      .recommendations-page.active {
+        display: block;
+      }
+
+      .game-details-page {
+        display: none;
+      }
+
+      .game-details-page.active {
+        display: block;
+      }
+
+      .recommendations-page-title {
+        font-size: 1.8em;
+        font-weight: bold;
+        color: white;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      .game-details-header {
+        display: flex;
+        gap: 30px;
+        margin-bottom: 30px;
+      }
+
+      .game-details-content {
+        background: white;
+        border-radius: 8px;
+        padding: 30px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .game-info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      /* ========== COMPONENTS ========== */
+      .controls {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .controls input,
+      .controls select {
+        padding: 10px 15px;
+        border: none;
+        border-radius: var(--border-radius);
+        font-size: 1em;
+      }
+
+      .controls button {
+        padding: 10px 20px;
+        background-color: var(--danger-color);
+        color: white;
+        border: none;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        font-size: 1em;
+        transition: background-color var(--transition);
+      }
+
+      .controls button:hover {
+        background-color: #ff5252;
+      }
+
+      .filters {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .filters select {
+        padding: 10px 15px;
+        border: none;
+        border-radius: var(--border-radius);
+        font-size: 1em;
+        background-color: white;
+        cursor: pointer;
+        transition: box-shadow var(--transition);
+      }
+
+      .filters select:hover {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      }
+
+      .filters select:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      .game-card {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition:
+          transform var(--transition),
+          box-shadow var(--transition);
+        cursor: pointer;
+      }
+
+      .game-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      .game-thumbnail {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        background-color: var(--bg-light);
+      }
+
+      .game-info {
+        padding: 15px;
+      }
+
+      .game-title {
+        font-size: 1.2em;
+        font-weight: bold;
+        margin-bottom: 8px;
+        color: var(--text-dark);
+      }
+
+      .game-description {
+        font-size: 0.95em;
+        color: var(--text-light);
+        margin-bottom: 10px;
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        line-clamp: 2;
+        overflow: hidden;
+      }
+
+      .game-meta {
+        font-size: 0.85em;
+        color: var(--text-muted);
+        margin-bottom: 5px;
+      }
+
+      .game-genre {
+        display: inline-block;
+        background-color: var(--primary-color);
+        color: white;
+        padding: 4px 8px;
+        border-radius: 3px;
+        font-size: 0.85em;
+        margin-right: 5px;
+        margin-top: 8px;
+      }
+
+      .game-platform {
+        display: inline-block;
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 4px 8px;
+        border-radius: 3px;
+        font-size: 0.85em;
+        margin-right: 5px;
+        margin-top: 8px;
+      }
+
+      .back-button {
+        padding: 10px 20px;
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        font-size: 1em;
+        transition: background-color var(--transition);
+        margin-bottom: 20px;
+      }
+
+      .back-button:hover {
+        background-color: var(--secondary-color);
+      }
+
+      .info-item {
+        padding: 15px;
+        background-color: var(--bg-light);
+        border-radius: var(--border-radius);
+      }
+
+      .info-label {
+        font-weight: bold;
+        color: var(--primary-color);
+        margin-bottom: 5px;
+      }
+
+      .info-value {
+        color: var(--text-dark);
+      }
+
+      /* ========== PAGES ========== */
+      .game-details-thumbnail {
+        width: 300px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 8px;
+        flex-shrink: 0;
+      }
+
+      .game-details-title-section {
+        flex: 1;
+      }
+
+      .game-details-title {
+        font-size: 2.2em;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: var(--text-dark);
+      }
+
+      .game-details-subtitle {
+        color: var(--text-light);
+        margin-bottom: 15px;
+        font-size: 1.1em;
+      }
+
+      .game-details-tags {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 15px;
+      }
+
+      .game-details-tag {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: 0.9em;
+        color: white;
+      }
+
+      .game-details-tag.genre {
+        background-color: var(--primary-color);
+      }
+
+      .game-details-tag.platform {
+        background-color: var(--secondary-color);
+      }
+
+      .game-details-tag.status {
+        background-color: var(--success-color);
+      }
+
+      .game-details-section {
+        margin-bottom: 30px;
+      }
+
+      .game-details-section-title {
+        font-size: 1.3em;
+        font-weight: bold;
+        color: var(--text-dark);
+        border-bottom: 2px solid var(--primary-color);
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+      }
+
+      .game-details-section-content {
+        color: var(--text-light);
+        line-height: 1.6;
+      }
+
+      .game-details-link {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: bold;
+        transition: color var(--transition);
+      }
+
+      .game-details-link:hover {
+        color: var(--secondary-color);
+      }
+
+      /* ========== UTILITIES ========== */
+      #loading {
+        text-align: center;
+        color: white;
+        font-size: 1.2em;
+        margin: 20px 0;
+      }
+
+      #error {
+        background-color: var(--danger-color);
+        color: white;
+        padding: 15px;
+        border-radius: var(--border-radius);
+        margin-bottom: 20px;
+        display: none;
+      }
+
+      .no-results {
+        text-align: center;
+        color: white;
+        font-size: 1.2em;
+        padding: 40px;
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 1.8em;
+        }
+
+        .controls,
+        .filters {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .controls input,
+        .controls button,
+        .filters select {
+          width: 100%;
+        }
+
+        .game-details-header {
+          flex-direction: column;
+        }
+
+        .game-details-thumbnail {
+          width: 100%;
+        }
+
+        .game-info-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .game-details-content {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🎮 Free To Play Games</h1>
+        <p>Discover amazing free-to-play games</p>
+      </header>
+
+      <div class="controls">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search games by title..."
+        />
+        <button id="searchBtn">Search</button>
+        <button id="resetBtn">Reset</button>
+        <button id="recommendationsBtn">🎮 Recommendations</button>
+      </div>
+
+      <div class="filters">
+        <select id="sortFilter">
+          <option value="relevance">Sort by Relevance</option>
+          <option value="alphabetical">Sort A-Z</option>
+          <option value="release-date">Sort by Release Date</option>
+        </select>
+        <select id="platformFilter">
+          <option value="">All Platforms</option>
+          <option value="pc (windows)">PC (Windows)</option>
+          <option value="web browser">Web Browser</option>
+          <option value="android">Android</option>
+        </select>
+        <select id="genreFilter">
+          <option value="">All Genres</option>
+        </select>
+      </div>
+
+      <div id="error"></div>
+      <div id="loading"></div>
+
+      <!-- Games Page -->
+      <div id="gamesPage" class="games-page">
+        <div id="gamesContainer" class="games-grid"></div>
+      </div>
+
+      <!-- Recommendations Page -->
+      <div id="recommendationsPage" class="recommendations-page">
+        <button id="backBtn" class="back-button">← Back to Games</button>
+        <div class="recommendations-page-title">
+          🎮 Your Game Recommendations
+        </div>
+        <div id="recommendationsContainer" class="games-grid"></div>
+      </div>
+
+      <!-- Game Details Page -->
+      <div id="gameDetailsPage" class="game-details-page">
+        <button id="gameDetailsBackBtn" class="back-button">← Back</button>
+        <div id="gameDetailsContent" class="game-details-content"></div>
+      </div>
+    </div>
+
+    <script>
+      // API & State
+      const CORS_PROXY = "https://api.codetabs.com/v1/proxy?quest=";
+      const API_BASE_URL = "https://www.freetogame.com/api";
+      let allGames = [];
+
+      // DOM Elements
+      const gamesContainer = document.getElementById("gamesContainer");
+      const recommendationsContainer = document.getElementById(
+        "recommendationsContainer",
+      );
+      const gamesPage = document.getElementById("gamesPage");
+      const recommendationsPage = document.getElementById(
+        "recommendationsPage",
+      );
+      const gameDetailsPage = document.getElementById("gameDetailsPage");
+      const gameDetailsContent = document.getElementById("gameDetailsContent");
+      const loadingElement = document.getElementById("loading");
+      const errorElement = document.getElementById("error");
+      const searchInput = document.getElementById("searchInput");
+      const platformFilter = document.getElementById("platformFilter");
+      const genreFilter = document.getElementById("genreFilter");
+      const sortFilter = document.getElementById("sortFilter");
+      const searchBtn = document.getElementById("searchBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const recommendationsBtn = document.getElementById("recommendationsBtn");
+      const backBtn = document.getElementById("backBtn");
+      const gameDetailsBackBtn = document.getElementById("gameDetailsBackBtn");
+
+      // ===== Utility Functions =====
+      function showLoading(isLoading) {
+        loadingElement.textContent = isLoading ? "Loading games..." : "";
+      }
+
+      function showError(message) {
+        errorElement.textContent = message;
+        errorElement.style.display = "block";
+      }
+
+      function hideError() {
+        errorElement.style.display = "none";
+        errorElement.textContent = "";
+      }
+
+      function formatPlatform(platform) {
+        const platformMap = {
+          "pc (windows)": "PC (Windows)",
+          "web browser": "Web Browser",
+          android: "Android",
+        };
+        return platformMap[platform.toLowerCase()] || platform;
+      }
+
+      function formatDate(dateString) {
+        if (!dateString) return "N/A";
+        const date = new Date(dateString);
+        return date.toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        });
+      }
+
+      // ===== API Functions =====
+      async function fetchGamesFromAPI(endpoint) {
+        try {
+          showLoading(true);
+          hideError();
+
+          const fullUrl = `${API_BASE_URL}${endpoint}`;
+          const proxyUrl = `${CORS_PROXY}${encodeURIComponent(fullUrl)}`;
+
+          const response = await fetch(proxyUrl);
+          if (!response.ok) throw new Error(`API Error: ${response.status}`);
+
+          const data = await response.json();
+          showLoading(false);
+          return data;
+        } catch (error) {
+          showLoading(false);
+          showError(`Failed to fetch games: ${error.message}`);
+          return [];
+        }
+      }
+
+      async function fetchGameDetails(gameId) {
+        try {
+          const fullUrl = `${API_BASE_URL}/game?id=${gameId}`;
+          const proxyUrl = `${CORS_PROXY}${encodeURIComponent(fullUrl)}`;
+
+          const response = await fetch(proxyUrl);
+          if (!response.ok) throw new Error(`API Error: ${response.status}`);
+
+          const data = await response.json();
+          return data;
+        } catch (error) {
+          console.error("Error fetching game details:", error);
+          throw error;
+        }
+      }
+
+      // ===== Game Card Functions =====
+      function createGameCard(game, onCardClick) {
+        const card = document.createElement("div");
+        card.className = "game-card";
+
+        const thumbnailImg = new Image();
+        thumbnailImg.src = game.thumbnail;
+        thumbnailImg.alt = game.title;
+        thumbnailImg.className = "game-thumbnail";
+
+        const infoDiv = document.createElement("div");
+        infoDiv.className = "game-info";
+
+        const titleDiv = document.createElement("div");
+        titleDiv.className = "game-title";
+        titleDiv.textContent = game.title;
+
+        const descriptionDiv = document.createElement("div");
+        descriptionDiv.className = "game-description";
+        descriptionDiv.textContent = game.short_description;
+
+        const genreSpan = document.createElement("span");
+        genreSpan.className = "game-genre";
+        genreSpan.textContent = game.genre;
+
+        const platformSpan = document.createElement("span");
+        platformSpan.className = "game-platform";
+        platformSpan.textContent = formatPlatform(game.platform);
+
+        const releaseDiv = document.createElement("div");
+        releaseDiv.className = "game-meta";
+        releaseDiv.textContent = `Released: ${formatDate(game.release_date)}`;
+
+        infoDiv.appendChild(titleDiv);
+        infoDiv.appendChild(descriptionDiv);
+        infoDiv.appendChild(releaseDiv);
+        infoDiv.appendChild(genreSpan);
+        infoDiv.appendChild(platformSpan);
+
+        card.appendChild(thumbnailImg);
+        card.appendChild(infoDiv);
+
+        if (onCardClick) {
+          card.addEventListener("click", () => onCardClick(game.id));
+        }
+
+        return card;
+      }
+
+      function displayGames(games) {
+        gamesContainer.innerHTML = "";
+
+        if (games.length === 0) {
+          gamesContainer.innerHTML =
+            '<div class="no-results">No games found. Try adjusting your filters.</div>';
+          return;
+        }
+
+        games.forEach((game) => {
+          const gameCard = createGameCard(game, showGameDetails);
+          gamesContainer.appendChild(gameCard);
+        });
+      }
+
+      // ===== Sorting Functions =====
+      function sortGames(games, sortOrder) {
+        const gamesCopy = [...games];
+
+        switch (sortOrder) {
+          case "alphabetical":
+            gamesCopy.sort((a, b) => a.title.localeCompare(b.title));
+            break;
+          case "release-date":
+            gamesCopy.sort((a, b) => {
+              const dateA = new Date(a.release_date || 0);
+              const dateB = new Date(b.release_date || 0);
+              return dateB - dateA;
+            });
+            break;
+          default:
+            break;
+        }
+
+        return gamesCopy;
+      }
+
+      // ===== Filter Functions =====
+      function filterGames() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        const platform = platformFilter.value.toLowerCase().trim();
+        const genre = genreFilter.value.toLowerCase().trim();
+        const sortOrder = sortFilter.value;
+
+        let filtered = allGames;
+
+        if (searchTerm) {
+          filtered = filtered.filter(
+            (game) =>
+              game.title.toLowerCase().includes(searchTerm) ||
+              game.short_description.toLowerCase().includes(searchTerm),
+          );
+        }
+
+        if (platform) {
+          filtered = filtered.filter((game) =>
+            game.platform.toLowerCase().includes(platform),
+          );
+        }
+
+        if (genre) {
+          filtered = filtered.filter((game) =>
+            game.genre.toLowerCase().includes(genre),
+          );
+        }
+
+        filtered = sortGames(filtered, sortOrder);
+        displayGames(filtered);
+      }
+
+      function resetFilters() {
+        searchInput.value = "";
+        platformFilter.value = "";
+        genreFilter.value = "";
+        sortFilter.value = "relevance";
+        displayGames(allGames);
+      }
+
+      function populateGenreFilter() {
+        const genres = [...new Set(allGames.map((game) => game.genre))].sort();
+        genres.forEach((genre) => {
+          const option = document.createElement("option");
+          option.value = genre.toLowerCase();
+          option.textContent = genre;
+          genreFilter.appendChild(option);
+        });
+      }
+
+      // ===== Recommendations Functions =====
+      function showRecommendationsPage() {
+        gamesPage.style.display = "none";
+        const controls = document.querySelector(".controls");
+        const filters = document.querySelector(".filters");
+        if (controls) controls.style.display = "none";
+        if (filters) filters.style.display = "none";
+        recommendationsPage.classList.add("active");
+
+        if (allGames.length === 0) {
+          recommendationsContainer.innerHTML =
+            '<div class="no-results">No games available</div>';
+          return;
+        }
+
+        const shuffled = [...allGames]
+          .sort(() => 0.5 - Math.random())
+          .slice(0, 20);
+        recommendationsContainer.innerHTML = "";
+        shuffled.forEach((game) => {
+          const gameCard = createGameCard(game, showGameDetails);
+          recommendationsContainer.appendChild(gameCard);
+        });
+      }
+
+      function showGamesPage() {
+        gamesPage.style.display = "block";
+        const controls = document.querySelector(".controls");
+        const filters = document.querySelector(".filters");
+        if (controls) controls.style.display = "flex";
+        if (filters) filters.style.display = "flex";
+        recommendationsPage.classList.remove("active");
+        gameDetailsPage.classList.remove("active");
+      }
+
+      // ===== Game Details Functions =====
+      async function showGameDetails(gameId) {
+        try {
+          showLoading(true);
+
+          gamesPage.style.display = "none";
+          recommendationsPage.classList.remove("active");
+          gameDetailsPage.classList.add("active");
+
+          const controls = document.querySelector(".controls");
+          const filters = document.querySelector(".filters");
+          if (controls) controls.style.display = "none";
+          if (filters) filters.style.display = "none";
+
+          const gameDetails = await fetchGameDetails(gameId);
+          showLoading(false);
+          displayGameDetailsPage(gameDetails);
+        } catch (error) {
+          showLoading(false);
+          gameDetailsContent.innerHTML = `<div style="color: #ff6b6b; padding: 20px;">Failed to load game details: ${error.message}</div>`;
+        }
+      }
+
+      function displayGameDetailsPage(gameDetails) {
+        const systemReq = gameDetails.minimum_system_requirements || {};
+
+        const html = `
+                <div class="game-details-header">
+                    <img src="${gameDetails.thumbnail}" alt="${gameDetails.title}" class="game-details-thumbnail">
+                    <div class="game-details-title-section">
+                        <div class="game-details-title">${gameDetails.title}</div>
+                        <div class="game-details-subtitle">${gameDetails.developer} • ${formatDate(gameDetails.release_date)}</div>
+                        <div class="game-details-tags">
+                            <span class="game-details-tag genre">${gameDetails.genre}</span>
+                            <span class="game-details-tag platform">${formatPlatform(gameDetails.platform)}</span>
+                            <span class="game-details-tag status">${gameDetails.status}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-details-section">
+                    <div class="game-details-section-title">Description</div>
+                    <div class="game-details-section-content">${gameDetails.description}</div>
+                </div>
+
+                <div class="game-info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Developer</div>
+                        <div class="info-value">${gameDetails.developer}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Publisher</div>
+                        <div class="info-value">${gameDetails.publisher}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Genre</div>
+                        <div class="info-value">${gameDetails.genre}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Platform</div>
+                        <div class="info-value">${formatPlatform(gameDetails.platform)}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Release Date</div>
+                        <div class="info-value">${formatDate(gameDetails.release_date)}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Status</div>
+                        <div class="info-value">${gameDetails.status}</div>
+                    </div>
+                </div>
+
+                ${
+                  gameDetails.freetogame_profile_url
+                    ? `
+                <div class="game-details-section">
+                    <div class="game-details-section-title">Game Page</div>
+                    <div class="game-details-section-content">
+                        <a href="${gameDetails.freetogame_profile_url}" target="_blank" class="game-details-link">
+                            View on FreeToGame →
+                        </a>
+                    </div>
+                </div>
+                `
+                    : ""
+                }
+
+                ${
+                  systemReq &&
+                  (systemReq.os ||
+                    systemReq.processor ||
+                    systemReq.memory ||
+                    systemReq.graphics ||
+                    systemReq.storage)
+                    ? `
+                <div class="game-details-section">
+                    <div class="game-details-section-title">Minimum System Requirements</div>
+                    <div class="game-info-grid">
+                        ${systemReq.os ? `<div class="info-item"><div class="info-label">OS</div><div class="info-value">${systemReq.os}</div></div>` : ""}
+                        ${systemReq.processor ? `<div class="info-item"><div class="info-label">Processor</div><div class="info-value">${systemReq.processor}</div></div>` : ""}
+                        ${systemReq.memory ? `<div class="info-item"><div class="info-label">Memory</div><div class="info-value">${systemReq.memory}</div></div>` : ""}
+                        ${systemReq.graphics ? `<div class="info-item"><div class="info-label">Graphics</div><div class="info-value">${systemReq.graphics}</div></div>` : ""}
+                        ${systemReq.storage ? `<div class="info-item"><div class="info-label">Storage</div><div class="info-value">${systemReq.storage}</div></div>` : ""}
+                    </div>
+                </div>
+                `
+                    : ""
+                }
+            `;
+
+        gameDetailsContent.innerHTML = html;
+      }
+
+      function showGamesPageFromDetails() {
+        gameDetailsPage.classList.remove("active");
+        gamesPage.style.display = "block";
+        const controls = document.querySelector(".controls");
+        const filters = document.querySelector(".filters");
+        if (controls) controls.style.display = "flex";
+        if (filters) filters.style.display = "flex";
+      }
+
+      // ===== Initialization =====
+      async function init() {
+        const games = await fetchGamesFromAPI("/games");
+        allGames = games;
+
+        populateGenreFilter();
+        displayGames(allGames);
+
+        searchBtn.addEventListener("click", filterGames);
+        resetBtn.addEventListener("click", resetFilters);
+        searchInput.addEventListener("keypress", (e) => {
+          if (e.key === "Enter") filterGames();
+        });
+        platformFilter.addEventListener("change", filterGames);
+        genreFilter.addEventListener("change", filterGames);
+        sortFilter.addEventListener("change", filterGames);
+
+        recommendationsBtn.addEventListener("click", showRecommendationsPage);
+        backBtn.addEventListener("click", showGamesPage);
+        gameDetailsBackBtn.addEventListener("click", showGamesPageFromDetails);
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    </script>
+  </body>
+</html>
